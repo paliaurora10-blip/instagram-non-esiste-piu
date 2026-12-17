@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07070a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Instagram</title>
+  <link id="favicon" rel="icon" type="image/png" />
+  <link id="apple-icon" rel="apple-touch-icon" />
+  <link id="manifest-link" rel="manifest" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; min-height: 100%; background-color: #07070a; color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    .screen {
+      position: relative; min-height: 100dvh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 36px 24px 88px; text-align: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(131, 58, 180, 0.24), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(253, 29, 29, 0.20), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(252, 176, 69, 0.16), transparent 50%),
+        #07070a;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12); font-size: 12px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 28px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); }
+    h1 {
+      max-width: 18ch; font-size: clamp(2.1rem, 8.5vw, 4.4rem); line-height: 1.04;
+      font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, #f5f5f7 65%, #e5b8ff 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+    .sub { margin-top: 22px; max-width: 36ch; font-size: 0.98rem; line-height: 1.5; color: rgba(255, 255, 255, 0.65); }
+    .help-btn {
+      position: fixed; right: 18px; bottom: 18px; padding: 11px 16px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(20, 20, 28, 0.88);
+      color: #ffffff; font-size: 13px; font-weight: 600; cursor: pointer;
+      backdrop-filter: blur(10px); z-index: 20;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 30;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 440px; background: #121218; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; padding: 24px; text-align: left; }
+    .modal h2 { font-size: 1.15rem; margin-bottom: 12px; }
+    .modal ol { padding-left: 20px; display: grid; gap: 10px; font-size: 0.92rem; line-height: 1.45; color: rgba(255, 255, 255, 0.82); }
+    .close-btn { margin-top: 18px; width: 100%; padding: 11px; border-radius: 12px; border: 0; background: #ffffff; color: #07070a; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main class="screen">
+    <div class="badge"><span class="dot"></span><span>Avviso di sistema</span></div>
+    <h1>INSTAGRAM NON ESISTE PIÙ. È ORA DI FARE ALTRO.</h1>
+    <p class="sub">Chiudi lo schermo, prendi una boccata d'aria o fai qualcosa che ti interessa davvero.</p>
+  </main>
+
+  <button class="help-btn" id="openHelp" type="button">Come metterla su Android</button>
+
+  <div class="modal-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Come metterla su Android</h2>
+      <ol>
+        <li>Pubblica <code>index.html</code> su un hosting web HTTPS (o aprilo tramite un server locale/hosting).</li>
+        <li>Apri l'indirizzo con <strong>Google Chrome</strong> su Android.</li>
+        <li>Tocca il menu in alto a destra (<strong>⋮</strong>) e seleziona <strong>Aggiungi a schermata Home</strong> o <strong>Installa app</strong>.</li>
+        <li>Troverai l'icona sulla Home: aprendola si aprirà la schermata con il messaggio.</li>
+      </ol>
+      <button class="close-btn" id="closeHelp" type="button">Ho capito</button>
+    </div>
+  </div>
+
+  <script>
+    function buildInstagramIconDataUrl(size = 512) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, size, size, 0);
+      grad.addColorStop(0.0, "#feda75");
+      grad.addColorStop(0.25, "#fa7e1e");
+      grad.addColorStop(0.5, "#d62976");
+      grad.addColorStop(0.75, "#962fbf");
+      grad.addColorStop(1.0, "#4f5bd5");
+
+      const r = size * 0.22;
+      ctx.beginPath(); ctx.roundRect(0, 0, size, size, r);
+      ctx.fillStyle = grad; ctx.fill();
+
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = size * 0.062;
+      const inset = size * 0.19; const box = size - inset * 2; const boxR = size * 0.15;
+      ctx.beginPath(); ctx.roundRect(inset, inset, box, box, boxR); ctx.stroke();
+
+      ctx.beginPath(); ctx.arc(size / 2, size / 2, size * 0.165, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(size * 0.70, size * 0.30, size * 0.042, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff"; ctx.fill();
+      return canvas.toDataURL("image/png");
+    }
+
+    const iconUrl = buildInstagramIconDataUrl(512);
+    document.getElementById("favicon").href = iconUrl;
+    document.getElementById("apple-icon").href = iconUrl;
+
+    const manifest = {
+      name: "Instagram", short_name: "Instagram", start_url: ".", display: "standalone",
+      background_color: "#07070a", theme_color: "#07070a",
+      icons: [{ src: iconUrl, sizes: "512x512", type: "image/png" }]
+    };
+
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    document.getElementById("manifest-link").href = URL.createObjectURL(manifestBlob);
+
+    const modal = document.getElementById("helpModal");
+    document.getElementById("openHelp").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closeHelp").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+  </script>
+</body>
+</html>
